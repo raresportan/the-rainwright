@@ -1,0 +1,9 @@
+let icon=createCanvas(1024,1024);c=icon.getContext('2d');c.lineJoin=c.lineCap='round'
+const grab=-2,mouse=[100,154],clamp=x=>Math.min(1,Math.max(0,x))
+B(57,57,910,910,dark,ink,12,212)
+c.clip(new Path2D('M270 58H754Q967 58 967 271V753Q967 967 754 967H270Q58 967 58 753V271Q58 58 270 58'))
+cog(496,534,448,.31,br)
+E(499,507,332,332,'#d4c095',ink,12)
+keeper(430,2259,13,1,false,1)
+for(let i=0;i<11000;i++)E(r(1024),r(1024),r(1,2),1,'#261e1827',null)
+fs.writeFileSync('icon.png',icon.toBuffer('image/png'))

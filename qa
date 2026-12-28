@@ -1,0 +1,33 @@
+setTimeout(()=>{
+try{
+function check(ok,m){if(!ok)throw Error(m)}
+function click(a,b){mouse=[a,b];interact();tick(5)}
+click(410,650);check(!opening,'cover');click(1215,820);check(panel=='book','notebook');click(1175,197)
+click(688,251);check(s.feathers[0],'moth')
+click(1360,580);check(s.worm,'worm')
+click(170,620);check(s.gear,'gear')
+click(522,625);check(panel=='pipes','pump')
+click(584,338);click(1042,170);check(!panel,'close pump')
+click(522,625);check(s.rot[0]==1,'resume pump')
+for(let i=0;i<9;i++)for(let j=s.rot[i];j<4&&j>0;j++)click(584+i%3*136,338+Math.floor(i/3)*136)
+tick(1);check(s.fixed,'pipes');click(176,297);check(s.room==3,'clock');check(s.visited[3],'clock visited')
+click(1199,212);check(s.feathers[3],'clock moth')
+for(let j of [0,2,3,4,5])click(...lenses[j]);check(s.sun,'sun');click(223,820);click(1040,578);check(s.room==1,'travel');tick(5)
+click(1215,820);click(887,693);check(page==3,'page back');click(480,610);check(s.room==3,'travel clock')
+click(1215,820);click(1000,693);click(480,610);check(s.room==1,'travel orchard')
+click(126,311);check(s.feathers[1],'orchard moth')
+click(1053,400);tick(5);click(439,335);check(!answer.length,'wrong song')
+for(let j of song)click(439+j*185,335)
+check(s.sung,'song');click(1055,550);check(panel=='water','water')
+click(514,527);click(719,527);check(s.water[0]==3,'first pour')
+hint();check(msg.includes('5-drop'),'contextual hint')
+click(1009,719);check(s.water[0]==8,'reset')
+for(let j of [0,1,1,2,2,0,1,2,0,1,1,2,2,0])click(514+j*205,527)
+tick(1);check(s.room==2,'dew '+s.water);tick(5)
+click(403,189);check(s.feathers.every(Boolean),'all moths')
+for(let j of [0,0,0,1,2])click(779+j*111,654)
+check(solved(),'stars '+s.rings);click(396,560);check(s.end,'end')
+tick(14);click(720,820);check(s.room==0&&!s.end,'replay')
+mouse=[-1,-1];tick(7);window.report='All stages passed'
+}catch(e){window.report=String(e)+' '+e.stack}
+},550)

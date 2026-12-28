@@ -1,0 +1,16 @@
+# The Rainwright
+
+Open The Rainwright.app on macOS and click the illustrated cover. The game runs offline. Click on scenery to walk and on objects to interact. Items are used automatically at the right place. Progress is saved on this Mac after actions.
+
+* J opens the field notebook. Turn pages with the arrows and choose Travel here to revisit a place. Look for a luminous paper moth in each location. Collect all four to change the homecoming.
+* H or the light bulb offers help. The dew scales hint responds to the current jar levels.
+* M or the music note toggles sound. The flower song also plays visually.
+* Escape dismisses a close-up or leaves the clock room. Control-Command-F toggles full screen.
+
+After the ending, the notebook lets you revisit locations or replay the homecoming. To return to the ending after travelling, revisit the sky mill and pull the lever. Begin again resets this adventure.
+
+## Building locally
+
+Run sh build.sh in this folder on macOS with the command line tools. The app includes the finished scenery and generates its music at runtime. To regenerate the plates optionally run sh render.sh with @napi-rs/canvas installed in Node and Pillow, NumPy and SciPy installed in Python 3.
+
+The native automated playthrough can be run with sh test.sh in a separate writable copy of the project. Its test app uses a temporary session and leaves game saves alone.

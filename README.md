@@ -1,5 +1,7 @@
 # The Rainwright
 
+![The Rainwright gameplay screenshot](Gameplay.png)
+
 Open The Rainwright.app on macOS and click the illustrated cover. The game runs offline. Click on scenery to walk and on objects to interact. Items are used automatically at the right place. Progress is saved on this Mac after actions.
 
 * J opens the field notebook. Turn pages with the arrows and choose Travel here to revisit a place. Look for a luminous paper moth in each location. Collect all four to change the homecoming.

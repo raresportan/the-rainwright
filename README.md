@@ -1,5 +1,7 @@
 # The Rainwright
 
+A point-and-click adventure game with etched, storybook art: explore docks, a glass orchard and a sky mill to bring back the rain.
+
 ![The Rainwright gameplay screenshot](Gameplay.png)
 
 Open The Rainwright.app on macOS and click the illustrated cover. The game runs offline. Click on scenery to walk and on objects to interact. Items are used automatically at the right place. Progress is saved on this Mac after actions.

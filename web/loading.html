@@ -1,0 +1,81 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 43%, #364a4e, #171820 72%);
+  --load-text: #f1e4c4;
+}
+#game-loading .load-art {
+  position: relative;
+  width: 92px;
+  height: 70px;
+}
+#game-loading .load-art i {
+  position: absolute;
+  left: 39px;
+  top: 10px;
+  width: 14px;
+  height: 20px;
+  border: 1px solid #d6efda;
+  border-radius: 65% 35% 65% 35%;
+  background: linear-gradient(120deg, #d6ece2, #5c929c);
+  animation: rainwright-drop 1.7s ease-in infinite;
+}
+#game-loading .load-art b {
+  position: absolute;
+  left: 23px;
+  bottom: 8px;
+  width: 46px;
+  height: 15px;
+  border: 1px solid #b1d1c7;
+  border-radius: 50%;
+  animation: rainwright-ripple 1.7s ease-out infinite;
+}
+@keyframes rainwright-drop {
+  0%, 12% { transform: translateY(0) rotate(37deg); opacity: .8; }
+  54% { transform: translateY(31px) rotate(37deg); opacity: 1; }
+  55%, 100% { transform: translateY(31px) rotate(37deg); opacity: 0; }
+}
+@keyframes rainwright-ripple {
+  0%, 52% { transform: scale(.2); opacity: 0; }
+  58% { opacity: .9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art b { animation: none; }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading">
+  <div class="load-art" aria-hidden="true"><i></i><b></b></div>
+  <p role="status">Loading The Rainwright…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>

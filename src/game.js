@@ -1,14 +1,26 @@
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
 c.scale(2,2);c.lineJoin=c.lineCap='round'
 const fresh=()=>({room:0,sun:false,mirrors:[1,0,0,0,1,1],feathers:[false,false,false,false],visited:[true,false,false,false],worm:false,gear:false,fixed:false,rot:[0,0,3,2,2,0,1,0,3],sung:false,water:[8,0,0],rings:[3,2,4],end:false,mute:false})
+const browserSaveKey='astra-games/the-rainwright/save'
+const browserPlay=location.protocol==='http:'||location.protocol==='https:'
 let s=fresh()
-try{if(window.savedRain)s={...fresh(),...JSON.parse(atob(window.savedRain))}}catch{}
+try{
+ if(browserPlay)s={...s,...JSON.parse(localStorage.getItem(browserSaveKey))}
+ else if(window.savedRain)s={...s,...JSON.parse(atob(window.savedRain))}
+}catch{}
 s.visited[s.room]=true
 if(s.sun)s.visited[3]=true
 if(s.room==1||s.room==2){s.sun=true;s.visited[3]=true;s.visited[1]=true;if(!ray().done)s.mirrors=[0,0,1,1,0,0]}
 if(s.room==2&&s.water[0]!=4)s.water=[4,4,0]
 fluid=s.water.slice()
-function save(){window.webkit?.messageHandlers.save.postMessage(btoa(JSON.stringify(s)))}
+function save(){
+ const json=JSON.stringify(s)
+ const native=window.webkit?.messageHandlers?.save
+ if(native)native.postMessage(btoa(json))
+ else if(browserPlay){
+  try{localStorage.setItem(browserSaveKey,json)}catch{}
+ }
+}
 let t=0,last=0,x=665,dest=x,face=-1,act=null,panel='',mouse=[-1,-1],zones=[],msg='',until=0,fade=0,sel=-1,play=-20,answer=[],lit=-1,hit=-1,flash=0,help=false,turn=[0,0,0],lastStep=0
 let opening=true,voyage=0,solving=0
 let trailX=0,trailY=0,lastTap=-5
@@ -278,4 +290,5 @@ function tick(dt){
 function frame(now){tick(Math.min(.06,(now-last)/1000));last=now;requestAnimationFrame(frame)}
 let paper
 const plates=[0,1,2,3,'ark','sky1','sky2','paper'].map(n=>{let im=new Image();im.src=n=='ark'||n=='paper'?n+'.png':'plate'+n+'.jpg';return im})
-Promise.all(plates.map(im=>im.decode())).then(()=>{intro();frame(0);window.stats='Ready'}).catch(e=>window.report=String(e))
+const rainwrightReady=Promise.all(plates.map(im=>im.decode())).then(()=>{intro();frame(0);window.stats='Ready'})
+rainwrightReady.catch(e=>window.report=String(e))
